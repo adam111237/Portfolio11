@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نور الجندي — مصممة جرافيك وهوية بصرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@500;600;700&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF6EF;
+    --clay:#C9542C;
+    --clay-deep:#A8431E;
+    --ink:#241C15;
+    --sage:#7C8F6E;
+    --gold:#D4A94F;
+    --line: rgba(36,28,21,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Cairo',sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--clay);color:var(--cream);}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{outline:2px solid var(--clay); outline-offset:3px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  .display{font-family:'Markazi Text', serif;}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed; top:0; right:0; left:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 6%;
+    mix-blend-mode:normal;
+    transition:background .4s ease, box-shadow .4s ease;
+  }
+  header.scrolled{
+    background:rgba(250,246,239,0.85);
+    backdrop-filter:blur(10px);
+    box-shadow:0 1px 0 var(--line);
+  }
+  .logo{font-family:'Markazi Text',serif; font-size:1.9rem; font-weight:700; letter-spacing:.5px;}
+  nav ul{list-style:none; display:flex; gap:36px;}
+  nav a{color:var(--ink); text-decoration:none; font-size:.98rem; font-weight:500; position:relative; padding-bottom:4px;}
+  nav a::after{content:'';position:absolute;right:0;bottom:0;height:1px;width:0;background:var(--clay);transition:width .3s ease;}
+  nav a:hover::after{width:100%;}
+  .nav-toggle{display:none;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:150px 6% 120px;
+    position:relative;
+  }
+  .hero-eyebrow{
+    font-size:.95rem; color:var(--sage); font-weight:600; letter-spacing:2px;
+    display:flex; align-items:center; gap:12px; margin-bottom:22px;
+    opacity:0; animation:fadeUp .8s ease .1s forwards;
+  }
+  .hero-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--sage);}
+  .hero h1{
+    font-family:'Markazi Text',serif;
+    font-weight:700;
+    font-size:clamp(2.6rem, 7vw, 5.8rem);
+    line-height:1.35;
+    letter-spacing:-.5px;
+    opacity:0; animation:fadeUp 1s ease .25s forwards;
+  }
+  .hero h1 span{color:var(--clay); display:inline-block;}
+  .hero-sub{
+    max-width:640px; margin-top:28px; font-size:1.2rem; line-height:1.9; color:#4b3f33;
+    opacity:0; animation:fadeUp 1s ease .45s forwards;
+  }
+  .hero-meta{
+    display:flex; gap:52px; margin-top:56px; flex-wrap:wrap;
+    opacity:0; animation:fadeUp 1s ease .6s forwards;
+  }
+  .hero-meta div p:first-child{font-size:.85rem;color:var(--sage);font-weight:600;margin-bottom:6px;letter-spacing:1px;}
+  .hero-meta div p:last-child{font-size:1.05rem;font-weight:600;}
+
+  @keyframes fadeUp{from{opacity:0; transform:translateY(24px);} to{opacity:1; transform:translateY(0);}}
+
+  .hero-scroll{
+    margin-top:70px;
+    display:flex; align-items:center; gap:10px; font-size:.85rem; color:var(--ink);
+    opacity:0; animation:fadeUp 1s ease .9s forwards;
+  }
+  .hero-scroll .line{width:1px; height:36px; background:var(--ink); position:relative; overflow:hidden;}
+  .hero-scroll .line::after{content:'';position:absolute; top:-100%; right:0; left:0; height:100%; background:var(--clay); animation:scrollLine 1.8s ease-in-out infinite;}
+  @keyframes scrollLine{0%{top:-100%;} 60%{top:100%;} 100%{top:100%;}}
+
+  /* subtle drifting texture */
+  .grain{
+    position:absolute; inset:0; pointer-events:none; z-index:1;
+    background-image:radial-gradient(circle at 20% 30%, rgba(201,84,44,0.07), transparent 40%),
+                      radial-gradient(circle at 80% 70%, rgba(124,143,110,0.09), transparent 45%);
+  }
+
+  section{padding:130px 6%; position:relative;}
+  .section-tag{
+    font-size:.9rem; font-weight:700; color:var(--clay); letter-spacing:2px; margin-bottom:18px;
+    display:block;
+  }
+  .section-title{
+    font-family:'Markazi Text',serif; font-weight:700;
+    font-size:clamp(1.9rem, 3.8vw, 2.9rem);
+    max-width:780px; line-height:1.4; margin-bottom:20px;
+  }
+
+  .reveal{opacity:0; transform:translateY(40px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- About ---------- */
+  .about{display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; border-top:1px solid var(--line);}
+  .about-text p{font-size:1.12rem; line-height:2; color:#4b3f33; margin-bottom:22px;}
+  .about-figure{
+    aspect-ratio:4/5; border-radius:6px 60px 6px 6px; overflow:hidden;
+    background:linear-gradient(160deg, var(--clay), var(--gold));
+    position:relative;
+  }
+  .about-figure img{width:100%; height:100%; object-fit:cover; mix-blend-mode:multiply; opacity:.88;}
+  .quote-mark{position:absolute; top:20px; left:24px; font-family:'Markazi Text',serif; font-size:5rem; color:rgba(250,246,239,.5); line-height:1;}
+
+  .stats{display:flex; gap:60px; margin-top:44px; flex-wrap:wrap;}
+  .stat b{font-family:'Markazi Text',serif; font-size:2.6rem; color:var(--clay); display:block;}
+  .stat span{font-size:.92rem; color:#6b5e4f;}
+
+  /* ---------- Work grid ---------- */
+  .work-header{display:flex; justify-content:space-between; align-items:flex-end; border-top:1px solid var(--line); padding-top:130px; flex-wrap:wrap; gap:20px;}
+  .work-grid{margin-top:70px; display:grid; grid-template-columns:repeat(2,1fr); gap:2px; background:var(--line);}
+  .work-card{
+    background:var(--cream); position:relative; overflow:hidden; cursor:pointer;
+    aspect-ratio:1/1;
+  }
+  .work-card:nth-child(3n+1){grid-column:span 1;}
+  .work-card img{width:100%; height:100%; object-fit:cover; filter:saturate(.9) contrast(1.02); transition:transform .7s cubic-bezier(.2,.8,.2,1), filter .5s ease;}
+  .work-card:hover img{transform:scale(1.06); filter:saturate(1.1) contrast(1.05);}
+  .work-overlay{
+    position:absolute; inset:0; padding:28px; display:flex; flex-direction:column; justify-content:flex-end;
+    background:linear-gradient(to top, rgba(36,28,21,0.75), transparent 55%);
+    color:var(--cream);
+    opacity:0; transition:opacity .4s ease;
+  }
+  .work-card:hover .work-overlay{opacity:1;}
+  .work-overlay .cat{font-size:.82rem; letter-spacing:1.5px; color:var(--gold); margin-bottom:6px;}
+  .work-overlay h3{font-family:'Markazi Text',serif; font-size:1.6rem; font-weight:600; line-height:1.4;}
+
+  /* ---------- Process ---------- */
+  .process{border-top:1px solid var(--line);}
+  .process-list{margin-top:60px;}
+  .process-item{
+    display:grid; grid-template-columns:90px 1fr 1fr; gap:30px; align-items:start;
+    padding:38px 0; border-bottom:1px solid var(--line);
+  }
+  .process-item .ph{font-family:'Markazi Text',serif; font-size:1.6rem; color:var(--clay); font-weight:700;}
+  .process-item h4{font-size:1.25rem; font-weight:700; margin-bottom:10px;}
+  .process-item p{color:#6b5e4f; line-height:1.85; font-size:1rem;}
+
+  /* ---------- Testimonial ---------- */
+  .testimonial{
+    border-top:1px solid var(--line);
+    text-align:center;
+  }
+  .testimonial blockquote{
+    font-family:'Markazi Text',serif; font-size:clamp(1.4rem,2.6vw,2.2rem); font-weight:600;
+    max-width:900px; margin:0 auto 30px; line-height:1.6;
+  }
+  .testimonial cite{font-style:normal; color:var(--sage); font-weight:600; font-size:1rem;}
+
+  /* ---------- Contact ---------- */
+  .contact{border-top:1px solid var(--line); text-align:center;}
+  .contact h2{font-family:'Markazi Text',serif; font-size:clamp(2.2rem,5.5vw,4.2rem); font-weight:700; margin-bottom:26px; line-height:1.3;}
+  .contact-btn{
+    display:inline-flex; align-items:center; gap:12px;
+    background:var(--ink); color:var(--cream); padding:18px 40px; border-radius:100px;
+    font-weight:600; text-decoration:none; font-size:1.05rem;
+    transition:background .3s ease, transform .3s ease;
+  }
+  .contact-btn:hover{background:var(--clay); transform:translateY(-3px);}
+  .contact-links{display:flex; justify-content:center; gap:34px; margin-top:50px; flex-wrap:wrap;}
+  .contact-links a{color:var(--ink); text-decoration:none; font-size:.95rem; border-bottom:1px solid transparent;}
+  .contact-links a:hover{border-color:var(--clay); color:var(--clay);}
+
+  footer{padding:34px 6%; display:flex; justify-content:space-between; border-top:1px solid var(--line); font-size:.85rem; color:#8a7d6d; flex-wrap:wrap; gap:10px;}
+
+  @media (max-width:860px){
+    nav ul{display:none;}
+    .about{grid-template-columns:1fr; gap:40px;}
+    .work-grid{grid-template-columns:1fr;}
+    .process-item{grid-template-columns:1fr; gap:10px;}
+    section{padding:90px 6%;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header id="header">
+  <div class="logo">نور الجندي</div>
+  <nav>
+    <ul>
+      <li><a href="#about">نبذة</a></li>
+      <li><a href="#work">الأعمال</a></li>
+      <li><a href="#process">أسلوب العمل</a></li>
+      <li><a href="#contact">تواصل</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <p class="hero-eyebrow"><span class="dot"></span> مصممة هوية بصرية وجرافيك — القاهرة</p>
+  <h1>حكايات بصرية<br>تُروى <span>بالتفاصيل</span></h1>
+  <p class="hero-sub">بابني هويات بصرية للعلامات اللي عندها حكاية حقيقية تتقال. مزيج بين الطباعة الكلاسيكية وروح الألوان الدافية، عشان كل تصميم يفضل معلّق في دماغ اللي شافه.</p>
+  <div class="hero-meta">
+    <div><p>سنوات خبرة</p><p>10+ سنين</p></div>
+    <div><p>عملاء</p><p>+65 علامة تجارية</p></div>
+    <div><p>مقرها</p><p>القاهرة، مصر</p></div>
+  </div>
+  <div class="hero-scroll"><span class="line"></span> انزل تحت</div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-text reveal">
+    <span class="section-tag">من أنا</span>
+    <h2 class="section-title">التصميم عندي مش شكل بس.. ده طريقة تفكير</h2>
+    <p>بدأت رحلتي في التصميم بشغف بسيط: إزاي علامة صغيرة تقدر تحكي عن نفسها من غير ما تتكلم. من ساعتها وأنا بشتغل مع أصحاب المشاريع والاستوديوهات عشان أحوّل الفكرة لهوية بصرية متماسكة، من الشعار لحد أدق تفاصيل التغليف.</p>
+    <p>بؤمن إن أحسن تصميم هو اللي بيبان بسيط لكن وراه قرارات مدروسة: الألوان، الخط، المسافات، كل حاجة ليها سبب. مش بس شكل حلو.</p>
+    <div class="stats">
+      <div class="stat"><b>120+</b><span>مشروع مكتمل</span></div>
+      <div class="stat"><b>18</b><span>جوائز وتكريمات</span></div>
+      <div class="stat"><b>98%</b><span>عملاء بيرجعوا تاني</span></div>
+    </div>
+  </div>
+  <div class="about-figure reveal">
+    <span class="quote-mark">"</span>
+    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80" alt="نور الجندي">
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="work-header reveal">
+    <div>
+      <span class="section-tag">أعمال مختارة</span>
+      <h2 class="section-title">مشاريع بتحكي عن نفسها</h2>
+    </div>
+    <p style="max-width:320px; color:#6b5e4f; font-size:1rem;">تشكيلة من مشاريع هوية بصرية وتغليف وطباعة، لعملاء من قطاعات مختلفة.</p>
+  </div>
+  <div class="work-grid reveal">
+    <div class="work-card">
+      <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=700&q=80" alt="مشروع هوية بصرية">
+      <div class="work-overlay"><span class="cat">هوية بصرية</span><h3>مطعم أرض</h3></div>
+    </div>
+    <div class="work-card">
+      <img src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=700&q=80" alt="مشروع تغليف">
+      <div class="work-overlay"><span class="cat">تغليف منتج</span><h3>زيوت البستان</h3></div>
+    </div>
+    <div class="work-card">
+      <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=700&q=80" alt="مشروع طباعة">
+      <div class="work-overlay"><span class="cat">طباعة وإصدارات</span><h3>مجلة الحرفي</h3></div>
+    </div>
+    <div class="work-card">
+      <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=700&q=80" alt="مشروع شعار">
+      <div class="work-overlay"><span class="cat">شعار وعلامة</span><h3>استوديو ورشة</h3></div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="reveal">
+    <span class="section-tag">أسلوب العمل</span>
+    <h2 class="section-title">من الفكرة الأولى لحد التسليم النهائي</h2>
+  </div>
+  <div class="process-list reveal">
+    <div class="process-item">
+      <span class="ph">البداية</span>
+      <h4>الاستماع والبحث</h4>
+      <p>بفهم العلامة من جوّاها الأول: القيم، الجمهور، والمنافسين، قبل ما أفتح أي برنامج تصميم.</p>
+    </div>
+    <div class="process-item">
+      <span class="ph">التطوير</span>
+      <h4>استكشاف الاتجاهات</h4>
+      <p>بجرّب أكتر من اتجاه بصري وبناقشه مع العميل لحد ما نوصل للهوية اللي فعلاً بتمثله.</p>
+    </div>
+    <div class="process-item">
+      <span class="ph">الصقل</span>
+      <h4>الدقة في التفاصيل</h4>
+      <p>كل مسافة وكل درجة لون بتتراجع أكتر من مرة، لحد ما يبقى النظام البصري متكامل ومتناسق.</p>
+    </div>
+    <div class="process-item">
+      <span class="ph">التسليم</span>
+      <h4>دليل هوية جاهز للاستخدام</h4>
+      <p>بسلّم ملف شامل يوضح إزاي تُستخدم الهوية صح في كل مكان، من السوشيال ميديا لحد الطباعة.</p>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial reveal">
+  <blockquote>"نور فهمت مشروعنا أسرع من أي حد اتعامل معاه، والنتيجة كانت هوية بصرية حسينا إننا فعلاً بنمثلها."</blockquote>
+  <cite>— مؤسس مطعم أرض</cite>
+</section>
+
+<section class="contact" id="contact">
+  <div class="reveal">
+    <span class="section-tag">تواصل معايا</span>
+    <h2>نبدأ مشروعك الجاي؟</h2>
+    <a class="contact-btn" href="mailto:hello@nour-design.com">راسليني دلوقتي ←</a>
+    <div class="contact-links">
+      <a href="#">Behance</a>
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Dribbble</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 نور الجندي — جميع الحقوق محفوظة</span>
+  <span>تصميم وتطوير بحب في القاهرة</span>
+</footer>
+
+<script>
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
